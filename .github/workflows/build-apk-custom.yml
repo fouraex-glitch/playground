@@ -28,9 +28,7 @@ jobs:
           java-version: "17"
 
       - name: Buat kunci tanda tangan sementara
-        run: |
-          mkdir -p playground/keys
-          keytool -genkeypair -storetype JKS -keystore playground/keys/release.keystore -storepass android -keypass android -alias release -dname "CN=Fast Compose Custom,O=Custom,C=ID" -keyalg RSA -keysize 2048 -validity 10000
+        run: mkdir -p playground/keys && keytool -genkeypair -storetype JKS -keystore playground/keys/release.keystore -storepass android -keypass android -alias release -dname "CN=Fast Compose Custom,O=Custom,C=ID" -keyalg RSA -keysize 2048 -validity 10000
 
       - name: Build APK release
         working-directory: playground
@@ -39,7 +37,7 @@ jobs:
           RELEASE_STORE_PASSWORD: android
           RELEASE_KEY_ALIAS: release
           RELEASE_KEY_PASSWORD: android
-        run: ./gradlew :androidApp:assembleDefaultRelease --stacktrace
+        run: chmod +x gradlew && ./gradlew :androidApp:assembleDefaultRelease --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
