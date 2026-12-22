@@ -35,3 +35,11 @@ include(":shared")
 include(":androidApp")
 include(":desktopApp")
 include(":webApp")
+
+
+includeBuild("../fast-compose") {
+    dependencySubstitution {
+        substitute(module("io.github.fast-compose:fast-compose"))
+            .using(project(":fast-compose"))
+    }
+}
